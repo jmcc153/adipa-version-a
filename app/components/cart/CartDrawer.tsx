@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useCatalog } from "@/app/context/CatalogContext";
-import { buttonClasses } from "@/app/ui/button";
+import { Button } from "@/app/ui/button";
 import { Close, Minus, Plus, Trash } from "@/app/ui/icons";
 import { formatEuro } from "@/app/lib/format";
 
@@ -196,13 +196,13 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               {formatEuro(cartTotal)}
             </span>
           </div>
-          <button
+          <Button
             type="button"
             disabled={cart.length === 0}
-            className={buttonClasses("primary", "md", "mt-4 w-full")}
+            className="mt-4 w-full"
           >
             Vai al checkout
-          </button>
+          </Button>
           <p className="mt-2 text-center text-xs text-ink/70">
             Checkout dimostrativo
           </p>

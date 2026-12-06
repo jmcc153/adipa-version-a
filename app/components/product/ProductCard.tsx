@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FormatBadge } from "@/app/components/product/FormatBadge";
-import { buttonClasses } from "@/app/ui/button";
+import { Button } from "@/app/ui/button";
 import { ArrowRight, Calendar, Cart, User, Users } from "@/app/ui/icons";
 import { discountPercent, formatDate, formatEuro } from "@/app/lib/format";
 import { getCategoryLabel } from "@/app/lib/products";
@@ -95,21 +95,19 @@ export function ProductCard({
           </p>
 
           <div className="mt-4 flex items-center gap-2">
-            <button
-              type="button"
-              className={buttonClasses("primary", "md", "flex-1")}
-            >
+            <Button type="button" className="flex-1">
               Scopri di più
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={() => addToCart(product)}
               aria-label={`Aggiungi ${product.name} al carrello`}
-              className={buttonClasses("outline", "sm")}
             >
               <Cart className="h-5 w-5" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -14,29 +14,31 @@ const sizes: Record<Size, string> = {
   md: "px-4 py-2",
 };
 
-export function buttonClasses(
+const base =
+  "inline-flex cursor-pointer h-[34px] items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+
+function buttonClasses(
   variant: Variant = "primary",
   size: Size = "md",
   className = "",
 ): string {
-  return `inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`;
+  return [base, variants[variant], sizes[size], className]
+    .filter(Boolean)
+    .join(" ");
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
-  className?: string;
+  size?: Size;
 }
 
 export function Button({
   variant = "primary",
+  size = "md",
   className = "",
   ...props
 }: ButtonProps) {
-  const buttonVariants = variants;
   return (
-    <button
-      className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${buttonVariants[variant]} ${className}`}
-      {...props}
-    />
+    <button className={buttonClasses(variant, size, className)} {...props} />
   );
 }

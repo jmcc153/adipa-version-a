@@ -105,10 +105,10 @@ export const Header = () => {
             aria-label="Giunti Psychometrics"
             className="flex shrink-0 flex-col"
           >
-            <span className="text-base font-semibold leading-none text-primary sm:text-lg">
+            <span className="text-primary text-base font-semibold tracking-[-0.01em] leading-none sm:text-lg">
               Giunti
             </span>
-            <span className="text-base font-semibold leading-none text-primary sm:text-lg">
+            <span className="text-primary text-base font-semibold tracking-[-0.01em] leading-none sm:text-lg ">
               Psychometrics
             </span>
           </a>
@@ -139,10 +139,7 @@ export const Header = () => {
             />
           </div>
 
-          <Button
-            type="button"
-            className="hidden items-center gap-2 text-sm lg:inline-flex"
-          >
+          <Button type="button" className="max-lg:hidden text-sm">
             <User className="h-4 w-4" aria-hidden="true" />
             Accedi
           </Button>
@@ -152,10 +149,10 @@ export const Header = () => {
             variant="outline"
             onClick={() => setCartOpen(true)}
             aria-label="Apri il carrello"
-            className="relative hidden items-center text-sm lg:inline-flex"
+            className="relative max-lg:hidden text-sm"
           >
             {cartBadge}
-            <Cart className="h-5 w-5 text-ink" aria-hidden="true" />
+            <Cart className="h-4 w-4 text-ink" aria-hidden="true" />
           </Button>
 
           <div className="flex shrink-0 gap-1 lg:hidden">
@@ -164,7 +161,7 @@ export const Header = () => {
               variant="outline"
               onClick={() => setCartOpen(true)}
               aria-label="Apri il carrello"
-              className="relative items-center text-sm"
+              className="relative text-sm"
             >
               {cartBadge}
               <Cart className="h-5 w-5 text-ink" aria-hidden="true" />
@@ -241,10 +238,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        <Button
-          type="button"
-          className="mt-auto flex w-full items-center justify-center gap-2 text-sm"
-        >
+        <Button type="button" className="mt-auto w-full">
           <User className="h-4 w-4" aria-hidden="true" />
           Accedi
         </Button>
