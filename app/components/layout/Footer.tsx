@@ -1,4 +1,3 @@
-import { Button } from "@/app/ui/button";
 import { Facebook, Instagram, LinkedIn, YouTube } from "@/app/ui/icons";
 import { io } from "next/cache";
 
@@ -16,9 +15,9 @@ export async function Footer() {
   return (
     <footer className="bg-primary border-t border-ink py-2 box-border">
       <div className="flex flex-col items-start justify-between lg:items-center gap-2 lg:flex-row mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <h1 className="text-xl font-semibold text-white">
+        <p className="text-xl font-semibold text-white">
           Giunti Psychometrics
-        </h1>
+        </p>
         <nav className="lg:flex justify-center grid grid-cols-2 grid-rows-2 gap-2 w-full lg:flex-row lg:gap-4">
           {footerLinks.map((link) => (
             <a
@@ -30,60 +29,43 @@ export async function Footer() {
             </a>
           ))}
         </nav>
-        <div className="flex gap-2  items-center">
+        <div className="flex items-center gap-2">
           <a
             href="#"
-            aria-label="linkedin Giunti Psychometrics"
-            className="flex shrink-0 flex-col  "
+            aria-label="LinkedIn Giunti Psychometrics"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/20 text-secondary transition-colors hover:bg-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <Button variant="outline" className="rounded-full p-2 bg-accent/20">
-              <LinkedIn
-                className="w-4 h-4  text-secondary"
-                aria-hidden="true"
-              />
-            </Button>
+            <LinkedIn className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href="#"
-            aria-label="youtube Giunti Psychometrics"
-            className="flex shrink-0 flex-col  "
+            aria-label="YouTube Giunti Psychometrics"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/20 text-secondary transition-colors hover:bg-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <Button variant="outline" className="rounded-full p-2 bg-accent/20">
-              <YouTube className="w-4 h-4  text-secondary" aria-hidden="true" />
-            </Button>
+            <YouTube className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href="#"
-            aria-label="instagram Giunti Psychometrics"
-            className="flex shrink-0 flex-col  "
+            aria-label="Instagram Giunti Psychometrics"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/20 text-secondary transition-colors hover:bg-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <Button variant="outline" className="rounded-full p-2 bg-accent/20">
-              <Instagram
-                className="w-4 h-4  text-secondary"
-                aria-hidden="true"
-              />
-            </Button>
+            <Instagram className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href="#"
-            aria-label="facebook Giunti Psychometrics"
-            className="flex shrink-0 flex-col  "
+            aria-label="Facebook Giunti Psychometrics"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/20 text-secondary transition-colors hover:bg-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <Button variant="outline" className="rounded-full p-2 bg-accent/20">
-              <Facebook
-                className="w-4 h-4  text-secondary"
-                aria-hidden="true"
-              />
-            </Button>
+            <Facebook className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
       <hr className="mb-4 border-secondary/30" />
-      <p className="text-center text-sm text-secondary/50">
+      <p className="text-center text-sm text-secondary">
         &copy; {currentYear} Giunti Psychometrics S.r.l. | P.IVA 07367670481 ·
         Giunti Psychometrics Italia S.r.l.,
       </p>
-      <p className="text-center text-sm text-secondary/50">
+      <p className="text-center text-sm text-secondary">
         tutti i diritti riservati Responsabile della Protezione dei Dati (Art.
         37 del REG UE 2016/679) Avv. Victoria Parise privacy@giuntipsy.com
       </p>

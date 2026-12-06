@@ -58,7 +58,7 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <span className="text-[0.7rem] font-bold uppercase tracking-wide text-accent">
+        <span className="text-[0.7rem] font-bold uppercase tracking-wide text-primary">
           {getCategoryLabel(product.category)}
         </span>
         <h3 className="mt-2 text-lg font-bold leading-snug text-ink">
@@ -85,7 +85,7 @@ export function ProductCard({
             <span className="text-2xl font-extrabold leading-none text-primary">
               {formatEuro(product.priceDiscount)}
             </span>
-            <span className="text-sm text-slate-400 line-through">
+            <span className="text-sm text-slate-500 line-through">
               {formatEuro(product.priceOriginal)}
             </span>
           </div>

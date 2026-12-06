@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/app/ui/button";
 import { Cart, Close, Menu, User } from "@/app/ui/icons";
 import { Input } from "@/app/ui/inputs";
 import { CartDrawer } from "@/app/components/cart/CartDrawer";
 import { useCatalog } from "@/app/context/CatalogContext";
+import type { CategoryId } from "@/app/lib/types";
 
-const navLinks = [
-  { href: "#catalogo", label: "Test" },
-  { href: "#catalogo", label: "Formazione" },
+const navLinks: {
+  href: string;
+  label: string;
+  category?: CategoryId | "all";
+}[] = [
+  { href: "#catalogo", label: "Test", category: "all" },
+  { href: "#catalogo", label: "Formazione", category: "formazione" },
   { href: "#risorse", label: "Risorse" },
   { href: "#contatti", label: "Contatti" },
 ];
@@ -21,23 +26,67 @@ const mobileLink =
   "rounded-xl px-4 py-3 text-sm font-bold text-ink transition-colors hover:bg-white hover:text-primary";
 
 export const Header = () => {
-  const { query, setQuery, cartCount } = useCatalog();
+  const { query, setQuery, cartCount, setCategory } = useCatalog();
   const [open, setOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
+    const panel = menuRef.current;
+    const trigger = menuTriggerRef.current;
+
+    const focusables = () =>
+      panel
+        ? Array.from(
+            panel.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+            ),
+          )
+        : [];
+
+    const frame = requestAnimationFrame(() => {
+      const [first] = focusables();
+      (first ?? panel)?.focus();
+    });
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const items = focusables();
+      if (items.length === 0) {
+        event.preventDefault();
+        panel?.focus();
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || active === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
 
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
+      trigger?.focus();
     };
   }, [open]);
 
@@ -69,7 +118,12 @@ export const Header = () => {
             className="hidden flex-1 items-center justify-center gap-1 lg:flex"
           >
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} className={desktopLink}>
+              <a
+                key={link.label}
+                href={link.href}
+                className={desktopLink}
+                onClick={() => link.category && setCategory(link.category)}
+              >
                 {link.label}
               </a>
             ))}
@@ -116,6 +170,7 @@ export const Header = () => {
               <Cart className="h-5 w-5 text-ink" aria-hidden="true" />
             </Button>
             <button
+              ref={menuTriggerRef}
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Apri il menu"
@@ -138,10 +193,15 @@ export const Header = () => {
       />
 
       <aside
+        ref={menuRef}
         id="mobile-menu"
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
         aria-label="Menu"
+        aria-hidden={!open}
         inert={!open}
-        className={`fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-secondary p-6 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-secondary p-6 shadow-2xl outline-none transition-transform duration-300 ease-out lg:hidden ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -170,7 +230,10 @@ export const Header = () => {
             <a
               key={link.label}
               href={link.href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                if (link.category) setCategory(link.category);
+                setOpen(false);
+              }}
               className={mobileLink}
             >
               {link.label}

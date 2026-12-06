@@ -5,7 +5,7 @@ import { ContactSection } from "./components/sections/ContactSection";
 
 export default function Home() {
   return (
-    <main className="flex w-full flex-1 flex-col">
+    <main id="contenuto" className="flex w-full flex-1 flex-col">
       <Hero />
       <CatalogSection />
       <ResourcesSection />

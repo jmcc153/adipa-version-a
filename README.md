@@ -21,6 +21,7 @@ Implementación con Next.js (App Router), Tailwind CSS y TypeScript de la landin
 Este proyecto utiliza **pnpm** como gestor de paquetes obligatorio (`pnpm-lock.yaml`). Si aún no lo tienes instalado en tu sistema, puedes habilitarlo de cualquiera de estas formas:
 
 1. **Con Corepack (incluido en Node.js):**
+
    ```bash
    corepack enable
    corepack prepare pnpm@latest --activate
@@ -40,11 +41,13 @@ pnpm -v
 ## Primeros pasos (Entorno de desarrollo)
 
 1. Instala las dependencias del proyecto utilizando `pnpm`:
+
    ```bash
    pnpm install
    ```
 
 2. Inicia el servidor de desarrollo:
+
    ```bash
    pnpm dev
    ```

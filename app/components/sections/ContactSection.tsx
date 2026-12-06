@@ -29,6 +29,22 @@ const contactSchema = z.object({
 type ContactForm = z.infer<typeof contactSchema>;
 type FieldErrors = Partial<Record<keyof ContactForm, string>>;
 
+const inputs: InputField[] = [
+  { id: "nome", label: "Nome", type: "text", placeholder: "Mario Rossi" },
+  {
+    id: "email",
+    label: "Email",
+    type: "email",
+    placeholder: "mario.rossi@example.com",
+  },
+  {
+    id: "messaggio",
+    label: "Messaggio",
+    type: "textarea",
+    placeholder: "Scrivi il tuo messaggio qui...",
+  },
+];
+
 const initialValues: ContactForm = { nome: "", email: "", messaggio: "" };
 
 export function ContactSection() {
@@ -41,7 +57,15 @@ export function ContactSection() {
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const value = event.target.value;
       setValues((current) => ({ ...current, [field]: value }));
-      const result = contactSchema.shape[field].safeParse(value);
+      // Clear an existing error while typing; re-validate on blur.
+      setErrors((current) =>
+        current[field] ? { ...current, [field]: undefined } : current,
+      );
+    };
+
+  const handleBlur =
+    (field: keyof ContactForm) => () => {
+      const result = contactSchema.shape[field].safeParse(values[field]);
       setErrors((current) => ({
         ...current,
         [field]: result.success ? undefined : result.error.issues[0].message,
@@ -76,22 +100,6 @@ export function ContactSection() {
     setErrors({});
     setSubmitted(false);
   };
-
-  const inputs: InputField[] = [
-    { id: "nome", label: "Nome", type: "text", placeholder: "Mario Rossi" },
-    {
-      id: "email",
-      label: "Email",
-      type: "email",
-      placeholder: "mario.rossi@example.com",
-    },
-    {
-      id: "messaggio",
-      label: "Messaggio",
-      type: "textarea",
-      placeholder: "Scrivi il tuo messaggio qui...",
-    },
-  ];
 
   return (
     <section id="contatti" className="py-16">
@@ -129,54 +137,63 @@ export function ContactSection() {
               inert={submitted}
             >
               <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1.5">
-                  {inputs.map((input) => (
-                    <div key={input.id} className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor={input.id}
-                        className="text-sm font-semibold text-ink"
+                {inputs.map((input) => (
+                  <div key={input.id} className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor={input.id}
+                      className="text-sm font-semibold text-ink"
+                    >
+                      {input.label}
+                      <span aria-hidden="true" className="text-red-600">
+                        {" "}
+                        *
+                      </span>
+                      <span className="sr-only"> (obbligatorio)</span>
+                    </label>
+                    {input.type === "textarea" ? (
+                      <Textarea
+                        id={input.id}
+                        name={input.id}
+                        rows={5}
+                        required
+                        aria-required="true"
+                        value={values[input.id]}
+                        onChange={handleChange(input.id)}
+                        onBlur={handleBlur(input.id)}
+                        aria-invalid={Boolean(errors[input.id])}
+                        aria-describedby={
+                          errors[input.id] ? `${input.id}-error` : undefined
+                        }
+                        placeholder={input.placeholder}
+                      />
+                    ) : (
+                      <Input
+                        id={input.id}
+                        name={input.id}
+                        type={input.type}
+                        required
+                        aria-required="true"
+                        value={values[input.id]}
+                        onChange={handleChange(input.id)}
+                        onBlur={handleBlur(input.id)}
+                        aria-invalid={Boolean(errors[input.id])}
+                        aria-describedby={
+                          errors[input.id] ? `${input.id}-error` : undefined
+                        }
+                        placeholder={input.placeholder}
+                      />
+                    )}
+                    {errors[input.id] && (
+                      <p
+                        id={`${input.id}-error`}
+                        role="alert"
+                        className="text-xs font-medium text-red-600"
                       >
-                        {input.label}
-                      </label>
-                      {input.type === "textarea" ? (
-                        <Textarea
-                          id={input.id}
-                          name={input.id}
-                          rows={5}
-                          value={values[input.id]}
-                          onChange={handleChange(input.id)}
-                          aria-invalid={Boolean(errors[input.id])}
-                          aria-describedby={
-                            errors[input.id] ? `${input.id}-error` : undefined
-                          }
-                          placeholder={input.placeholder}
-                        />
-                      ) : (
-                        <Input
-                          id={input.id}
-                          name={input.id}
-                          type={input.type}
-                          value={values[input.id]}
-                          onChange={handleChange(input.id)}
-                          aria-invalid={Boolean(errors[input.id])}
-                          aria-describedby={
-                            errors[input.id] ? `${input.id}-error` : undefined
-                          }
-                          placeholder={input.placeholder}
-                        />
-                      )}
-                      {errors[input.id] && (
-                        <p
-                          id={`${input.id}-error`}
-                          role="alert"
-                          className="text-xs font-medium text-red-600"
-                        >
-                          {errors[input.id]}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                        {errors[input.id]}
+                      </p>
+                    )}
+                  </div>
+                ))}
 
                 <Button type="submit" className="self-start">
                   Invia messaggio

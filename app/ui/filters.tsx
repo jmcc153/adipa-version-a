@@ -34,7 +34,7 @@ export function Filters() {
               type="button"
               onClick={() => setCategory(option.id)}
               aria-pressed={active}
-              className={`text-nowrap cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+              className={`whitespace-nowrap cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                 active
                   ? "border-primary bg-primary text-white"
                   : "border-primary/30 bg-white text-ink hover:border-primary hover:text-primary"
@@ -45,8 +45,8 @@ export function Filters() {
           );
         })}
       </div>
-      <span className="text-sm text-ink/50">
-        resultati: {filteredProducts?.length}
+      <span className="text-sm text-ink/70" role="status" aria-live="polite">
+        risultati: {filteredProducts?.length}
       </span>
     </div>
   );
